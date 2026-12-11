@@ -1,0 +1,10 @@
+/vendor/
+/.env
+/var/*
+!/var/.gitkeep
+/public/uploads/objectives/*
+!/public/uploads/objectives/.gitkeep
+/public/.well-known/
+/.phpunit.cache/
+/.phpunit.result.cache
+/CLAUDE.local.md
