@@ -574,6 +574,8 @@ a:focus-visible {
 
 .cell {
     position: relative;
+    -webkit-appearance: none;
+    appearance: none;
     aspect-ratio: 1 / 1;
     padding: 0;
     margin: 0;
@@ -587,7 +589,11 @@ a:focus-visible {
     width: 100%;
 }
 
+/* Pinned to the cell's edges instead of height: 100%: Safari resolves percentage heights inside
+   <button> elements differently, which cut the images off at the bottom on iPhones. */
 .cell img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -596,10 +602,11 @@ a:focus-visible {
 }
 
 .cell-fallback {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100%;
     padding: 4px;
     font-size: clamp(0.55rem, 2vw, 0.8rem);
     text-align: center;
