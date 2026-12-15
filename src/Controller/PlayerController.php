@@ -79,6 +79,34 @@ final class PlayerController extends Controller
         return $this->redirectWith('/players/' . $username, 'success', 'Display name saved.');
     }
 
+    public function changePin(Request $request, string $username): Response
+    {
+        $player = $this->findPlayer($username);
+        if (!$this->auth->isPlayer((int) $player['id'])) {
+            throw HttpException::forbidden();
+        }
+        $back = '/players/' . $username;
+        $newPin = $request->input('new_pin');
+        if (!PlayerInput::isValidPin($newPin)) {
+            return $this->redirectWith($back, 'error', 'The new PIN must be exactly 4 digits.');
+        }
+        if ($newPin !== $request->input('new_pin_confirm')) {
+            return $this->redirectWith($back, 'error', 'The two new PINs don\'t match.');
+        }
+        // Checked last, so typos in the new PIN don't count as wrong attempts.
+        if (!$this->auth->pinMatches($player, $request->input('current_pin'))) {
+            return $this->redirectWith($back, 'error', 'Your current PIN is not correct.');
+        }
+        $this->players->updatePinHash((int) $player['id'], password_hash($newPin, PASSWORD_DEFAULT));
+        $this->auth->signOutOtherDevices($player);
+
+        return $this->redirectWith(
+            '/players/' . $username,
+            'success',
+            'PIN changed. Other devices signed in as you have to enter the new PIN.',
+        );
+    }
+
     /** @return array<string, mixed> */
     private function findPlayer(string $username): array
     {

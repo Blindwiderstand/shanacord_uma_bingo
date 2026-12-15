@@ -135,6 +135,7 @@ final class App
         $router->get('/players/{username}', $player->show(...));
         $router->post('/players/{username}/login', $player->login(...));
         $router->post('/players/{username}/display-name', $player->updateDisplayName(...));
+        $router->post('/players/{username}/pin', $player->changePin(...));
 
         $router->get('/leaderboard', $leaderboard->index(...));
         $router->get('/leaderboard/all', $leaderboard->overall(...));

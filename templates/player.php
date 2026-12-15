@@ -43,3 +43,21 @@
         <button type="submit" class="button button-primary">Save</button>
     </form>
 </section>
+
+<section class="panel narrow" id="change-pin">
+    <h2>Change PIN</h2>
+    <form method="post" action="/players/<?= e($player['username']) ?>/pin" class="stack">
+        <?= csrf_field() ?>
+        <label for="current_pin">Current PIN</label>
+        <input id="current_pin" name="current_pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+               required autocomplete="current-password" class="pin-input">
+        <label for="new_pin">New 4-digit PIN</label>
+        <input id="new_pin" name="new_pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+               required autocomplete="new-password" class="pin-input">
+        <label for="new_pin_confirm">Repeat the new PIN</label>
+        <input id="new_pin_confirm" name="new_pin_confirm" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+               required autocomplete="new-password" class="pin-input">
+        <p class="hint">This device stays signed in. Your other devices will ask for the new PIN.</p>
+        <button type="submit" class="button button-primary">Change PIN</button>
+    </form>
+</section>

@@ -94,6 +94,18 @@ final class PlayerAuth
         $this->loaded = true;
     }
 
+    /**
+     * After a PIN change: every other device signed in as this player has to enter the new PIN,
+     * while this device stays signed in (with a fresh token).
+     *
+     * @param array<string, mixed> $player
+     */
+    public function signOutOtherDevices(array $player): void
+    {
+        $this->devices->deleteForPlayer((int) $player['id']);
+        $this->login($player);
+    }
+
     private function forgetCurrentDevice(): void
     {
         $token = $this->request->cookie(self::COOKIE);

@@ -44,6 +44,8 @@ username and a 4-digit PIN when they make their first card.
   - The PIN is needed to mark or unmark squares, to change the race dropdown and the display name, and to
     see the player's overview page.
   - After the PIN has been entered once, that device stays signed in as that player (long-lived cookie).
+  - Players can change their own PIN on their overview page ("My cards"), with their current PIN. The device
+    they change it on stays signed in; all their other devices have to enter the new PIN.
   - There is no lockout of a player after wrong attempts (small community, decided by the owner). Guessing is
     slowed down instead: after 5 wrong PINs within 15 minutes from one network, PIN entry is refused for a while.
 - Players **can't reroll** their card once it has been generated.
