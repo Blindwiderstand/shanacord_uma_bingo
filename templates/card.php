@@ -56,6 +56,7 @@ $races = range(1, \App\Domain\Board::RACES_PER_DAY);
         <form id="mark-form" method="post" action="/c/<?= e($card['public_id']) ?>/mark" hidden>
             <?= csrf_field() ?>
         </form>
+        <div class="toast-region" role="status" data-toast-region></div>
     <?php endif; ?>
 
     <div class="board<?= $canEdit ? ' board-editable' : '' ?>" data-board>

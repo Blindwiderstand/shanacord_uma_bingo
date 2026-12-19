@@ -19,6 +19,9 @@ use App\Service\PlayerAuth;
 
 final class CardController extends Controller
 {
+    private const FIRST_BINGO_NOTICE = 'You have completed your first bingo. Please remember to fill out what race '
+        . 'you got your first bingo in, in the dropdown above your card.';
+
     public function __construct(
         private readonly View $view,
         private readonly CardRepository $cards,
@@ -85,6 +88,7 @@ final class CardController extends Controller
         }
 
         $cells = $this->cards->cells((int) $card['id']);
+        $markedBefore = self::markedPositions($cells);
         // "marked" says the wanted state, so repeated requests don't flip it back and forth.
         $wanted = $request->has('marked')
             ? $request->input('marked') === '1'
@@ -92,15 +96,22 @@ final class CardController extends Controller
         $this->cards->setMarked((int) $card['id'], $position, $wanted);
         $cells[$position]['marked'] = $wanted;
 
-        if (!$request->wantsJson()) {
-            return $this->redirect('/c/' . $publicId);
-        }
         $marked = self::markedPositions($cells);
+        $notice = $card['first_bingo_race'] === null && Board::isFirstBingo($markedBefore, $marked)
+            ? self::FIRST_BINGO_NOTICE
+            : null;
+
+        if (!$request->wantsJson()) {
+            return $notice === null
+                ? $this->redirect('/c/' . $publicId)
+                : $this->redirectWith('/c/' . $publicId, 'info', $notice);
+        }
 
         return Response::json([
             'marked' => $wanted,
             'score' => Board::score($marked)->toArray(),
             'linePositions' => array_keys(self::linePositions($marked)),
+            'notice' => $notice,
         ]);
     }
 

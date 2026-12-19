@@ -145,6 +145,7 @@
                     setMarked(cell, result.marked);
                     updateScore(card, result.score);
                     updateLines(board, result.linePositions || []);
+                    if (result.notice) { showToast(card, result.notice); }
                 })
                 .catch(function (error) {
                     setMarked(cell, wasMarked);
@@ -177,6 +178,28 @@
         });
     }
 
+    /* A message at the bottom of the screen, visible wherever the player has scrolled to. */
+    function showToast(card, message) {
+        var region = card.querySelector('[data-toast-region]');
+        if (!region) { return; }
+        var toast = document.createElement('div');
+        toast.className = 'toast';
+        var text = document.createElement('p');
+        text.textContent = message;
+        var close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'button button-small';
+        close.textContent = 'OK';
+        close.addEventListener('click', function () { clearToast(card); });
+        toast.append(text, close);
+        region.replaceChildren(toast);
+    }
+
+    function clearToast(card) {
+        var region = card.querySelector('[data-toast-region]');
+        if (region) { region.replaceChildren(); }
+    }
+
     /* Save the first-bingo race as soon as it is picked. */
     function initRaceSelect(card) {
         var select = card.querySelector('[data-race-select]');
@@ -191,6 +214,7 @@
             post(url, csrf, { race: select.value })
                 .then(function () {
                     saved = select.value;
+                    if (saved !== '') { clearToast(card); }
                     if (state) {
                         state.textContent = 'Saved';
                         setTimeout(function () { state.textContent = ''; }, 1500);

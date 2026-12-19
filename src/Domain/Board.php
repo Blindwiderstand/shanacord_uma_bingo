@@ -67,6 +67,17 @@ final class Board
         ));
     }
 
+    /**
+     * Whether a change of marks took the board from no completed line to at least one.
+     *
+     * @param list<int> $markedBefore
+     * @param list<int> $markedAfter
+     */
+    public static function isFirstBingo(array $markedBefore, array $markedAfter): bool
+    {
+        return self::completedLines($markedBefore) === [] && self::completedLines($markedAfter) !== [];
+    }
+
     /** @param list<int> $markedPositions */
     public static function score(array $markedPositions): Score
     {

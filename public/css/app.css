@@ -303,6 +303,32 @@ code {
 .flash-error { border-color: rgba(255, 93, 93, 0.6); background: rgba(255, 93, 93, 0.12); }
 .flash-info { border-color: rgba(255, 201, 74, 0.5); background: rgba(255, 201, 74, 0.1); }
 
+/* Message at the bottom of the screen; only the toast itself catches clicks. */
+.toast-region {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    padding: 16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    pointer-events: auto;
+}
+
+.toast p { flex: 1; margin: 0; }
+
 .badge {
     display: inline-block;
     padding: 2px 8px;

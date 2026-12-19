@@ -86,6 +86,16 @@ final class BoardTest extends TestCase
         self::assertSame(60, $score->points);
     }
 
+    public function testFirstBingoIsOnlyTheStepFromNoLineToALine(): void
+    {
+        self::assertTrue(Board::isFirstBingo([0, 1, 2, 3], [0, 1, 2, 3, 4]));
+        self::assertTrue(Board::isFirstBingo([10, 11, 13], [10, 11, 13, 14]), 'line through the free square');
+        self::assertFalse(Board::isFirstBingo([0, 1, 2], [0, 1, 2, 3]), 'no line yet');
+        self::assertFalse(Board::isFirstBingo([0, 1, 2, 3, 4], [0, 1, 2, 3, 4, 5]), 'already had a line');
+        self::assertFalse(Board::isFirstBingo([0, 1, 2, 3, 4, 5, 10, 15], [0, 1, 2, 3, 4, 5, 10, 15, 20]), 'second line');
+        self::assertFalse(Board::isFirstBingo([0, 1, 2, 3, 4], [0, 1, 2, 3]), 'line removed');
+    }
+
     public function testDuplicatePositionsCountOnce(): void
     {
         self::assertSame(1, Board::score([3, 3, 3])->squares);

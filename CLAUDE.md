@@ -19,6 +19,7 @@ username and a 4-digit PIN when they make their first card.
   - so the maximum is 24 + 12 × 3 = **60 points** per day
 - **First-bingo race:** each day has 20 races. Below the card's title, a dropdown (empty, or 1–20)
   lets the player set the race in which they got their first bingo. It can be set or changed at any time.
+  When a card gets its first completed line while the dropdown is still empty, the player sees a reminder to fill it in.
 
 ## Objectives and images
 
