@@ -20,7 +20,7 @@ use App\Service\PlayerAuth;
 final class CardController extends Controller
 {
     private const FIRST_BINGO_NOTICE = 'You have completed your first bingo. Please remember to fill out what race '
-        . 'you got your first bingo in, in the dropdown above your card.';
+        . 'you got your first bingo in. You can do this in the dropdown above your card.';
 
     public function __construct(
         private readonly View $view,
