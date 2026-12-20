@@ -95,6 +95,7 @@ $races = range(1, \App\Domain\Board::RACES_PER_DAY);
 
     <div class="card-actions">
         <button type="button" class="button" data-export-png>Download as PNG</button>
+        <button type="button" class="button" data-copy-png>Copy as PNG</button>
         <button type="button" class="button" data-copy="<?= e($shareUrl) ?>">Copy share link</button>
         <?php if (!empty($card['rules_url'])): ?>
             <a class="button" href="<?= e($card['rules_url']) ?>" target="_blank" rel="noopener noreferrer">Objective rules ↗</a>

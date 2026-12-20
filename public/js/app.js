@@ -15,6 +15,7 @@
             initBoard(card);
             initRaceSelect(card);
             initPngExport(card);
+            initPngCopy(card);
         }
     });
 
@@ -54,9 +55,9 @@
 
     function initCopyButtons() {
         document.querySelectorAll('[data-copy]').forEach(function (button) {
+            var label = button.textContent;
             button.addEventListener('click', function () {
                 var text = button.getAttribute('data-copy');
-                var label = button.textContent;
                 var done = function () {
                     button.textContent = 'Copied!';
                     setTimeout(function () { button.textContent = label; }, 1500);
@@ -235,12 +236,7 @@
 
         button.addEventListener('click', function () {
             button.disabled = true;
-            renderCard(card)
-                .then(function (canvas) {
-                    return new Promise(function (resolve, reject) {
-                        canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('No image')); }, 'image/png');
-                    });
-                })
+            renderPng(card)
                 .then(function (blob) {
                     var link = document.createElement('a');
                     link.href = URL.createObjectURL(blob);
@@ -256,6 +252,39 @@
                 .finally(function () {
                     button.disabled = false;
                 });
+        });
+    }
+
+    /* Copy the same PNG to the clipboard, ready to paste into a chat. */
+    function initPngCopy(card) {
+        var button = card.querySelector('[data-copy-png]');
+        if (!button) { return; }
+        var label = button.textContent;
+
+        button.addEventListener('click', function () {
+            button.disabled = true;
+            new Promise(function (resolve) {
+                // Safari only allows this directly in the click, so the clipboard gets the promise, not the finished image.
+                resolve(navigator.clipboard.write([new ClipboardItem({ 'image/png': renderPng(card) })]));
+            })
+                .then(function () {
+                    button.textContent = 'Copied!';
+                    setTimeout(function () { button.textContent = label; }, 1500);
+                })
+                .catch(function () {
+                    window.alert('The image could not be copied. Please use "Download as PNG" instead.');
+                })
+                .finally(function () {
+                    button.disabled = false;
+                });
+        });
+    }
+
+    function renderPng(card) {
+        return renderCard(card).then(function (canvas) {
+            return new Promise(function (resolve, reject) {
+                canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('No image')); }, 'image/png');
+            });
         });
     }
 

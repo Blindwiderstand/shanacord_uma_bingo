@@ -60,8 +60,8 @@ username and a 4-digit PIN when they make their first card.
 - Click a square to mark or unmark it; marks are saved on the server. The app detects completed lines.
 - Each card has a **shareable URL** with a random ID. Anyone can view it; only the owner (with PIN) can edit it.
 - **Player overview** at `/players/<username>`: all of the player's cards. It requires the PIN.
-- **Download the card as a PNG** with the marks included. This is generated in the browser (canvas),
-  so it doesn't depend on server image libraries.
+- **Download the card as a PNG** with the marks included, or **copy that PNG to the clipboard**.
+  It is generated in the browser (canvas), so it doesn't depend on server image libraries.
 
 ### Leaderboards
 
