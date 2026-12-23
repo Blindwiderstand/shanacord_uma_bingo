@@ -8,6 +8,7 @@
         initCopyButtons();
         initBars();
         initTableFilters();
+        initSortableTables();
         initFileInputs();
 
         var card = document.querySelector('[data-card]');
@@ -90,6 +91,52 @@
                 });
             });
         });
+    }
+
+    /*
+     * Sort a table by a column: <table data-sortable>, <th data-sort="asc|desc"> (the first direction),
+     * <td data-sort-value="12.5"> (empty = no value, always last). Ties keep the order of the first column.
+     */
+    function initSortableTables() {
+        document.querySelectorAll('table[data-sortable]').forEach(function (table) {
+            var headers = Array.prototype.slice.call(table.querySelectorAll('th[data-sort]'));
+            headers.forEach(function (th) {
+                var button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'sort-button';
+                while (th.firstChild) { button.appendChild(th.firstChild); }
+                th.appendChild(button);
+
+                button.addEventListener('click', function () {
+                    var current = th.getAttribute('aria-sort');
+                    var direction = current
+                        ? (current === 'descending' ? 'ascending' : 'descending')
+                        : (th.getAttribute('data-sort') === 'asc' ? 'ascending' : 'descending');
+                    headers.forEach(function (other) { other.removeAttribute('aria-sort'); });
+                    th.setAttribute('aria-sort', direction);
+                    sortRows(table.tBodies[0], th.cellIndex, direction === 'ascending' ? 1 : -1);
+                });
+            });
+        });
+    }
+
+    function sortRows(tbody, column, factor) {
+        var value = function (row, index) {
+            var text = row.cells[index] ? row.cells[index].getAttribute('data-sort-value') : '';
+            return text === null || text === '' ? null : parseFloat(text);
+        };
+        var rows = Array.prototype.slice.call(tbody.rows);
+        rows.sort(function (a, b) {
+            var x = value(a, column);
+            var y = value(b, column);
+            if (x !== y) {
+                if (x === null) { return 1; }
+                if (y === null) { return -1; }
+                return (x - y) * factor;
+            }
+            return value(a, 0) - value(b, 0);
+        });
+        rows.forEach(function (row) { tbody.appendChild(row); });
     }
 
     function initFileInputs() {

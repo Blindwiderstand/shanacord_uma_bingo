@@ -78,6 +78,7 @@ username and a 4-digit PIN when they make their first card.
 ### Statistics
 
 - Per objective: the percentage of cards on which it was marked, **per meeting** and **per day**.
+- The table can be sorted by any column (objective number, overall, each day) by tapping its heading.
 
 ### Admin (password login)
 

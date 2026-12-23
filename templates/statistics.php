@@ -6,6 +6,7 @@
 /** @var list<array<string, mixed>> $rows */
 $dayNumbers = array_map(static fn (array $day): int => (int) $day['day_number'], $days);
 $percent = static fn (?float $value): string => $value === null ? '–' : number_format($value, 1) . ' %';
+$sortValue = static fn (?float $value): string => $value === null ? '' : (string) $value;
 ?>
 <section class="page-header">
     <p class="eyebrow">Statistics</p>
@@ -19,22 +20,22 @@ $percent = static fn (?float $value): string => $value === null ? '–' : number
 
     <section class="panel">
         <h2>How often each objective was completed</h2>
-        <p class="muted small">Share of all cards on which the objective was marked. Most completed first.</p>
+        <p class="muted small">Share of all cards on which the objective was marked. Most completed first. Tap a column heading to sort by it, tap again to reverse.</p>
         <div class="table-scroll">
-            <table class="table stats-table">
+            <table class="table stats-table" data-sortable>
                 <thead>
                 <tr>
-                    <th>Objective</th>
-                    <th class="num">Overall</th>
+                    <th data-sort="asc">Objective</th>
+                    <th class="num" data-sort="desc" aria-sort="descending">Overall</th>
                     <?php foreach ($dayNumbers as $number): ?>
-                        <th class="num">Day <?= $number ?></th>
+                        <th class="num" data-sort="desc">Day <?= $number ?></th>
                     <?php endforeach; ?>
                 </tr>
                 </thead>
                 <tbody>
                 <?php foreach ($rows as $row): ?>
                     <tr>
-                        <td>
+                        <td data-sort-value="<?= (int) $row['number'] ?>">
                             <div class="objective-cell">
                                 <?php if ($row['imageUrl'] !== null): ?>
                                     <img src="<?= e($row['imageUrl']) ?>" alt="" class="thumb" loading="lazy">
@@ -42,12 +43,12 @@ $percent = static fn (?float $value): string => $value === null ? '–' : number
                                 <span><strong>#<?= (int) $row['number'] ?></strong><?= $row['name'] !== '' ? ' ' . e($row['name']) : '' ?></span>
                             </div>
                         </td>
-                        <td class="num">
+                        <td class="num" data-sort-value="<?= e($sortValue($row['overall'])) ?>">
                             <span class="strong"><?= $percent($row['overall']) ?></span>
                             <span class="bar" aria-hidden="true"><span class="bar-fill" data-width="<?= e((string) ($row['overall'] ?? 0)) ?>"></span></span>
                         </td>
                         <?php foreach ($dayNumbers as $number): ?>
-                            <td class="num"><?= $percent($row['days'][$number] ?? null) ?></td>
+                            <td class="num" data-sort-value="<?= e($sortValue($row['days'][$number] ?? null)) ?>"><?= $percent($row['days'][$number] ?? null) ?></td>
                         <?php endforeach; ?>
                     </tr>
                 <?php endforeach; ?>

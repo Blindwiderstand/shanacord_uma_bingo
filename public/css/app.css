@@ -792,6 +792,27 @@ a:focus-visible {
 
 .table-filter { margin-bottom: 12px; max-width: 320px; }
 
+/* Sortable column headings (the buttons are added by app.js). */
+.sort-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.sort-button::after { content: "↕"; opacity: 0.4; }
+.sort-button:hover { color: var(--text); }
+th[aria-sort] .sort-button { color: var(--text); }
+th[aria-sort="ascending"] .sort-button::after { content: "▲"; opacity: 1; color: var(--accent); }
+th[aria-sort="descending"] .sort-button::after { content: "▼"; opacity: 1; color: var(--accent); }
+
 .objective-cell {
     display: flex;
     align-items: center;
